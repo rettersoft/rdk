@@ -109,6 +109,12 @@ export interface Task {
 }
 export interface GetMemory {
     key: string
+    /**
+     * Whether a key that is not in Redis is written back to Redis after it is read from the database.
+     * Set it to false in jobs that read many rarely used keys, so they don't fill the cache. Defaults to true.
+     * Needs RIO 2.5.0 or later; older versions ignore it and always cache.
+     */
+    cacheOnMiss?: boolean
 }
 export interface DeleteMemory {
     key: string
@@ -504,7 +510,7 @@ export interface GetInstanceResponse extends CloudObjectResponse {
 
 export interface OperationsInput extends ReadOnlyOperationsInput {
     setMemory?: SetMemory[]
-    deleteMemory?: GetMemory[]
+    deleteMemory?: DeleteMemory[]
     incrementMemory?: IncrementMemory[]
     writeToDatabase?: WriteToDatabase[]
     incrementDatabase?: IncrementDatabase[]
